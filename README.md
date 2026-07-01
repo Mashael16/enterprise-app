@@ -1,45 +1,62 @@
 # Enterprise Multi-Module Spring Boot Architecture
 
 ## Overview
-This repository demonstrates a robust, scalable Multi-Module Maven Project built with Java and Spring Boot. It serves as a practical implementation of enterprise-level architecture, separating core business logic from the presentation (API) layer to ensure clean code, maintainability, and conflict-free dependency management.
+
+This repository demonstrates a scalable Multi-Module Maven Project built with Java and Spring Boot. It serves as a practical implementation of enterprise-inspired architecture patterns, separating core business logic from the API layer to improve code organization, maintainability, and centralized dependency management.
 
 ## Architecture Structure
-The application is structured into three distinct components to enforce the separation of concerns:
 
-* **`enterprise-app` (Parent POM):** The overarching container. It does not contain source code but acts as the central manager for build plugins and dependency versions (via Spring Boot BOM) across all child modules.
-* **`core-module`:** The data and business logic layer. This module is dedicated to data persistence, entities, and database interactions (e.g., Spring Data JPA). It inherits its configuration directly from the Parent POM.
-* **`api-module`:** The presentation and routing layer. It contains the REST controllers and handles HTTP request processing. It explicitly imports the `core-module` as a dependency, establishing secure and unidirectional inter-module communication.
+The application is structured into three distinct components to enforce Separation of Concerns:
+
+### enterprise-app (Parent POM)
+
+The root container of the project. It does not contain application source code, but manages shared dependencies, plugin configurations, and version alignment across all child modules using the Spring Boot BOM.
+
+### core-module
+
+The business and data layer of the application. It contains entities, repositories, and business logic, and is responsible for data persistence and internal system operations.
+
+### api-module
+
+The presentation layer of the application. It contains REST controllers and request handling logic. This module imports the core-module as a dependency, creating a clear and unidirectional dependency flow.
 
 ## Motivation and Context
-As a Computer Science graduate and Backend Engineer, my approach to software engineering is grounded in practical, hands-on experience. Having previously built and deployed complete cloud-based systems from scratch—such as my graduation project "Mi’yar"—I recognized the necessity of transitioning from standard application structures to stricter, enterprise-grade architectures.
 
-This multi-module project was developed to master build automation, eliminate dependency conflicts, and apply the structural discipline required by top-tier technology companies when designing large-scale systems.
+As a Computer Science graduate and Backend Engineer, I built this project to deepen my understanding of modular system design and enterprise application structuring.
+
+After developing and deploying complete cloud-based systems such as my graduation project "Mi’yar", I realized the importance of moving beyond monolithic structures into more maintainable and scalable architectural patterns.
+
+This project focuses on mastering build automation, dependency management, and modular design principles commonly used in large-scale production systems.
 
 ## Getting Started
 
 ### Prerequisites
-* JDK 17 or higher
-* Maven 3.8 or higher
+
+- JDK 17 or higher
+- Maven 3.8 or higher
 
 ### Build and Run Instructions
-1.  Clone the repository to your local machine:
-    ```bash
-    git clone [https://github.com/Mashael16/enterprise-app.git](https://github.com/Mashael16/enterprise-app.git)
-    cd enterprise-app
-    ```
-2.  Build the entire project from the root directory to resolve dependencies and compile all modules:
-    ```bash
-    mvn clean install
-    ```
-3.  Navigate to the API module and start the embedded server:
-    ```bash
-    cd api-module
-    mvn spring-boot:run
-    ```
-4.  Verify the successful deployment by accessing the health check endpoint in your browser or via Postman:
-    `http://localhost:8080/api/hello`
+
+1. Clone the repository:
+git clone https://github.com/Mashael16/enterprise-app.git
+
+2. Navigate to the project:
+cd enterprise-app
+
+3. Build all modules:
+mvn clean install
+
+4. Run the API module:
+cd api-module
+mvn spring-boot:run
+
+5. Test the endpoint:
+http://localhost:8080/api/hello
 
 ## Technology Stack
-* Java 17
-* Spring Boot 3.2.x (Spring Web, Spring Data JPA)
-* Apache Maven (Multi-Module Build System)
+
+- Java 17
+- Spring Boot 3.2.x
+- Spring Web
+- Spring Data JPA
+- Apache Maven (Multi-Module Build System)
